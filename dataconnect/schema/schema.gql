@@ -1,0 +1,38 @@
+type User @table {
+  email: String!
+  displayName: String!
+  shippingAddress: String
+  phoneNumber: String
+}
+
+type Product @table {
+  name: String!
+  description: String!
+  basePrice: Float!
+  category: String!
+  imageUrl: String
+  brand: String
+}
+
+type Variant @table {
+  sku: String!
+  size: String!
+  color: String!
+  stockQuantity: Int!
+  priceModifier: Float!
+  product: Product!
+}
+
+type Order @table {
+  status: String!
+  totalAmount: Float!
+  createdAt: Timestamp!
+  user: User!
+}
+
+type OrderItem @table {
+  quantity: Int!
+  priceAtPurchase: Float!
+  order: Order!
+  variant: Variant!
+}

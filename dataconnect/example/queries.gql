@@ -1,0 +1,20 @@
+mutation CreateUser($email: String!, $displayName: String!) @auth(level: PUBLIC) {
+  user_insert(data: { email: $email, displayName: $displayName })
+}
+
+mutation CreateProduct($name: String!, $description: String!, $basePrice: Float!, $category: String!) @auth(expr: "auth.token.admin == true") {
+  product_insert(data: { name: $name, description: $description, basePrice: $basePrice, category: $category })
+}
+
+mutation PlaceOrder($userId: UUID!, $totalAmount: Float!, $status: String!) @auth(level: USER) {
+  order_insert(data: { userId: $userId, totalAmount: $totalAmount, status: $status, createdAt_expr: "request.time" })
+}
+
+query GetMyOrders @auth(level: USER) {
+  orders(where: { userId: { eq_expr: "auth.uid" } }) {
+    id
+    totalAmount
+    status
+    createdAt
+  }
+}
